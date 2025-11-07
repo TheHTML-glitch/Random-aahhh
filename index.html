@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafePatrol</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #d7f1ff, #d7fff3);
+    color: #0b3d91;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: linear-gradient(90deg, #0b3d91, #0a74c1);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  .container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffffcc;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(4,42,74,0.08);
+  }
+  input, textarea, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #aee1f9;
+    font-size: 14px;
+  }
+  button {
+    background: #0b3d91;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  button:hover { background: #0a74c1; }
+  h2 {
+    text-align: center;
+    color: #074a7f;
+  }
+  .report {
+    border-left: 6px solid;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .low { border-color: green; background: #dff7e6; }
+  .moderate { border-color: orange; background: #fff4cc; }
+  .high { border-color: red; background: #ffccd5; }
+</style>
+</head>
+<body>
+
+<header>🌍 SafePatrol</header>
+
+<div class="container">
+  <h2>Report a Hazard</h2>
+  <form id="hazardForm">
+    <input type="text" id="title" placeholder="Hazard Title" required>
+    <textarea id="description" placeholder="Describe the hazard..." required></textarea>
+    <select id="severity" required>
+      <option value="low">Low Severity</option>
+      <option value="moderate">Moderate Severity</option>
+      <option value="high">High Severity</option>
+    </select>
+    <button type="submit">Submit Report</button>
+  </form>
+</div>
+
+<div class="container">
+  <h2>Reported Hazards</h2>
+  <div id="reportList"></div>
+</div>
+
+<script>
+  const form = document.getElementById('hazardForm');
+  const reportList = document.getElementById('reportList');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const title = document.getElementById('title').value;
+    const desc = document.getElementById('description').value;
+    const severity = document.getElementById('severity').value;
+
+    const reportDiv = document.createElement('div');
+    reportDiv.classList.add('report', severity);
+    reportDiv.innerHTML = `<strong>${title}</strong> (${severity.charAt(0).toUpperCase() + severity.slice(1)})<br>${desc}`;
+    reportList.prepend(reportDiv);
+
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
